@@ -1440,6 +1440,8 @@ j9gc_get_private_hook_interface(J9JavaVM *javaVM)
 UDATA
 continuationObjectCreated(J9VMThread *vmThread, j9object_t object)
 {
+	PORT_ACCESS_FROM_VMC(vmThread);
+	j9tty_printf(PORTLIB, "continuationObjectCreated contObject %p continuation %p\n", object, J9VMJDKINTERNALVMCONTINUATION_VMREF(vmThread, object));
 	Assert_MM_true(NULL != object);
 	MM_EnvironmentBase *env = MM_EnvironmentBase::getEnvironment(vmThread->omrVMThread);
 
@@ -1457,6 +1459,9 @@ continuationObjectCreated(J9VMThread *vmThread, j9object_t object)
 UDATA
 continuationObjectStarted(J9VMThread *vmThread, j9object_t object)
 {
+	PORT_ACCESS_FROM_VMC(vmThread);
+	j9tty_printf(PORTLIB, "continuationObjectStarted contObject %p continuation %p\n", object, J9VMJDKINTERNALVMCONTINUATION_VMREF(vmThread, object));
+
 	Assert_MM_true(NULL != object);
 	MM_EnvironmentBase *env = MM_EnvironmentBase::getEnvironment(vmThread->omrVMThread);
 	if (MM_GCExtensions::onStarted == MM_GCExtensions::getExtensions(env)->timingAddContinuationInList) {
